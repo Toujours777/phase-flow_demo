@@ -1,0 +1,350 @@
+/* =========================================================
+   Modern Academic Research Theme
+   Colors: Tech Blue, Indigo, Clean White, Slate Gray
+   ========================================================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    /* 正文采用更现代的学术字体组合，兼顾可读性与优美度 */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    /* 更清透的浅灰蓝背景，替代原来的死板灰色 */
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+    color: #334155;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ================== Header Section ================== */
+.header {
+    /* 干净纯粹的白蓝渐变背景 */
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    color: #0f172a;
+    padding: 60px 20px 45px;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 顶部的科技感渐变装饰线 (Blue to Purple) */
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+    background-size: 200% auto;
+    animation: gradientFlow 5s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.header h1 {
+    margin: 0 0 25px 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #0f172a;
+}
+
+.authors {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    color: #334155;
+}
+
+.affiliations {
+    font-size: 1.2rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* 上标高亮色改为现代的靛蓝色 (Indigo) */
+.authors sup, .affiliations sup {
+    font-size: 0.8em;
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+/* ================== Buttons ================== */
+.btn-container {
+    text-align: center;
+    padding: 20px 20px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin: -25px auto 0;
+    max-width: fit-content;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 10;
+}
+
+.btn {
+    /* 充满科技感的蓝紫渐变按钮 */
+    background: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
+    color: white;
+    padding: 12px 28px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-family: system-ui, -apple-system, sans-serif; /* 按钮使用现代无衬线字体 */
+    font-size: 16px;
+    font-weight: 600;
+    margin: 6px 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.45);
+    background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+}
+
+/* ================== Main Container ================== */
+.narrow-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================== Typography & Sections ================== */
+.abstract-section h2, .section-title {
+    font-size: 2rem;
+    color: #0f172a;
+    margin-bottom: 25px;
+    text-align: center;
+    /* 更换为现代的蓝紫渐变下划线 */
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, transparent, #4f46e5, #3b82f6, transparent) 1;
+    padding-bottom: 12px;
+}
+
+.abstract-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.abstract-text p {
+    margin-bottom: 18px;
+    text-indent: 2em;
+}
+
+.abstract-text p:first-child {
+    text-indent: 0;
+}
+
+.framework-image {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.framework-image img {
+    width: 60%;
+    max-width: 1200px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.image-caption {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-top: 15px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ================== Audio Cards & Grids ================== */
+.file-section {
+    margin-bottom: 30px;
+    background: #fafaf9;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+}
+
+.file-header {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.file-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.audio-grid-c5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-bottom: 15px; }
+.audio-grid-c4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 15px; }
+.audio-grid-c3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 15px; }
+.audio-grid-c2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 15px; }
+
+.audio-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+}
+
+.audio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.12);
+    /* Hover 时边框呈现科技蓝 */
+    border-color: #93c5fd; 
+}
+
+.card-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.card-image img, .card-image-large img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease;
+}
+
+.card-image { max-width: 380px; margin: 0 auto 15px; }
+.card-image-large { max-width: 600px; margin: 0 auto 15px; }
+
+.audio-card:hover .card-image img {
+    transform: scale(1.02);
+}
+
+.card-audio {
+    margin-top: 15px;
+}
+
+.card-audio audio {
+    width: 100%;
+    height: 40px;
+    border-radius: 20px;
+    outline: none;
+}
+
+/* ================== Citation Section ================== */
+.ref-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.citation {
+    text-align: left;
+    padding: 20px;
+    background: #f8fafc;
+    /* 引用的左侧高亮条改为现代靛蓝 */
+    border-left: 5px solid #4f46e5;
+    border-radius: 0 12px 12px 0;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.6;
+    overflow-x: auto;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.citation p {
+    margin: 0;
+}
+
+/* ================== Scrollbar Optimization ================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ================== Media Queries (Responsive) ================== */
+@media (max-width: 1200px) {
+    .header h1 { font-size: 2.2rem; }
+    .narrow-container { margin: 20px; padding: 30px; }
+    
+    /* 修复了原版的 bug：这里正确匹配了所有 audio-grid- 开头的 class */[class^="audio-grid-"] {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header { padding: 40px 20px 30px; }
+    .header h1 { font-size: 1.8rem; }
+    .authors { font-size: 1.2rem; }
+    .affiliations { font-size: 1rem; }
+    
+    .btn-container { padding: 15px; }
+    .btn { display: block; width: 100%; margin: 8px 0; box-sizing: border-box; }
+    
+    .file-section { padding: 20px; }
+    
+    /* 手机端全部退化为 1 列，保证体验 */
+    [class^="audio-grid-"] {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .abstract-section h2, .section-title { font-size: 1.6rem; }
+    .abstract-text { font-size: 1.05rem; }
+    .abstract-text p { text-indent: 1.5em; }
+    .framework-image img { width: 90%; }
+}
+
+@media (max-width: 480px) {
+    .header h1 { font-size: 1.5rem; }
+    .narrow-container { margin: 10px; padding: 20px; }
+    .audio-card { padding: 15px; }
+}

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PhASE-Flow Demo">
+
+    <title>PhASE-Flow Demo</title>
+
+    <!-- 引入 Lightbox2 用于点击放大频谱图 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+    <!-- 引入刚刚提供给你的现代化科研 CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- 顶部 Header -->
+    <div class="header">
+        <h1>PhASE-Flow: Phonetic-Conditioned Acoustic Flow Matching in SSL Representation Domain for Speech Enhancement</h1>
+        <div class="authors">
+            Anonymous Submission
+        </div>
+        <div class="affiliations">
+            Under Double-Blind Review
+        </div>
+    </div>
+
+    <!-- 论文/代码 链接按钮（提升现代感） -->
+    <div class="btn-container">
+        <a href="#demo" class="btn">🔊 Audio Demos</a>
+        <a href="#" class="btn" style="opacity: 0.6; cursor: not-allowed;">📄 Paper (Soon)</a>
+        <a href="#" class="btn" style="opacity: 0.6; cursor: not-allowed;">💻 Code (Soon)</a>
+    </div>
+
+    <!-- 主体内容容器 -->
+    <div class="narrow-container">
+
+        <!-- (可选) Abstract 摘要占位，如果不需要可以整块删除 -->
+        <div class="abstract-section">
+            <h2>Abstract</h2>
+            <div class="abstract-text">
+                <p>
+                    Flow-matching models are effective at improving perceptual quality in speech enhancement (SE), while self-supervised learning (SSL) models excel at capturing complex phonetic and linguistic structures. However, current flow-based SE methods primarily operate in the spectral domain, using SSL features only as semantic conditioning. To fully exploit the structural richness of SSL representations, we propose PhASE-Flow, a flow-matching-based SE framework that operates entirely within the SSL domain. Specifically, leveraging the hierarchical SSL representations, PhASE-Flow models the distribution of clean acoustic representations conditioned on phonetic ones. The enhanced waveform is then reconstructed via a pre-trained neural vocoder. Experimental results demonstrate that PhASE-Flow significantly outperforms state-of-the-art baselines in quality and intelligibility. Notably, it delivers competitive performance with as few as four sampling steps, ensuring high inference efficiency.
+                </p>
+            </div>
+        </div>
+
+        <!-- 音频 Demo 区域 -->
+        <div class="section-title" id="demo">Audio Examples</div>
+
+        <!-- 样本组: fileid_60 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_60</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_Noisy.png" data-lightbox="audio-demo-fileid_60" data-title="Noisy Signal">
+                            <img src="fig/fileid_60_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_TF-GridNet.png" data-lightbox="audio-demo-fileid_60" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_60_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_StoRM.png" data-lightbox="audio-demo-fileid_60" data-title="StoRM Output">
+                            <img src="fig/fileid_60_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_LLaSE-G1.png" data-lightbox="audio-demo-fileid_60" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_60_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_AnyEnhance.png" data-lightbox="audio-demo-fileid_60" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_60_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_FlowSE.png" data-lightbox="audio-demo-fileid_60" data-title="FlowSE Output">
+                            <img src="fig/fileid_60_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_PhASE-Flow.png" data-lightbox="audio-demo-fileid_60" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_60_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_60_Clean.png" data-lightbox="audio-demo-fileid_60" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_60_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_60_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 样本组: fileid_67 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_67</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_Noisy.png" data-lightbox="audio-demo-fileid_67" data-title="Noisy Signal">
+                            <img src="fig/fileid_67_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_TF-GridNet.png" data-lightbox="audio-demo-fileid_67" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_67_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_StoRM.png" data-lightbox="audio-demo-fileid_67" data-title="StoRM Output">
+                            <img src="fig/fileid_67_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_LLaSE-G1.png" data-lightbox="audio-demo-fileid_67" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_67_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_AnyEnhance.png" data-lightbox="audio-demo-fileid_67" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_67_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_FlowSE.png" data-lightbox="audio-demo-fileid_67" data-title="FlowSE Output">
+                            <img src="fig/fileid_67_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_PhASE-Flow.png" data-lightbox="audio-demo-fileid_67" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_67_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_67_Clean.png" data-lightbox="audio-demo-fileid_67" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_67_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_67_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 样本组: fileid_94 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_94</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_Noisy.png" data-lightbox="audio-demo-fileid_94" data-title="Noisy Signal">
+                            <img src="fig/fileid_94_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_TF-GridNet.png" data-lightbox="audio-demo-fileid_94" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_94_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_StoRM.png" data-lightbox="audio-demo-fileid_94" data-title="StoRM Output">
+                            <img src="fig/fileid_94_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_LLaSE-G1.png" data-lightbox="audio-demo-fileid_94" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_94_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_AnyEnhance.png" data-lightbox="audio-demo-fileid_94" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_94_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_FlowSE.png" data-lightbox="audio-demo-fileid_94" data-title="FlowSE Output">
+                            <img src="fig/fileid_94_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_PhASE-Flow.png" data-lightbox="audio-demo-fileid_94" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_94_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_94_Clean.png" data-lightbox="audio-demo-fileid_94" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_94_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_94_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 样本组: fileid_199 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_199</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_Noisy.png" data-lightbox="audio-demo-fileid_199" data-title="Noisy Signal">
+                            <img src="fig/fileid_199_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_TF-GridNet.png" data-lightbox="audio-demo-fileid_199" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_199_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_StoRM.png" data-lightbox="audio-demo-fileid_199" data-title="StoRM Output">
+                            <img src="fig/fileid_199_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_LLaSE-G1.png" data-lightbox="audio-demo-fileid_199" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_199_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_AnyEnhance.png" data-lightbox="audio-demo-fileid_199" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_199_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_FlowSE.png" data-lightbox="audio-demo-fileid_199" data-title="FlowSE Output">
+                            <img src="fig/fileid_199_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_PhASE-Flow.png" data-lightbox="audio-demo-fileid_199" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_199_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_199_Clean.png" data-lightbox="audio-demo-fileid_199" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_199_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_199_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 样本组: fileid_245 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_245</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_Noisy.png" data-lightbox="audio-demo-fileid_245" data-title="Noisy Signal">
+                            <img src="fig/fileid_245_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_TF-GridNet.png" data-lightbox="audio-demo-fileid_245" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_245_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_StoRM.png" data-lightbox="audio-demo-fileid_245" data-title="StoRM Output">
+                            <img src="fig/fileid_245_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_LLaSE-G1.png" data-lightbox="audio-demo-fileid_245" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_245_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_AnyEnhance.png" data-lightbox="audio-demo-fileid_245" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_245_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_FlowSE.png" data-lightbox="audio-demo-fileid_245" data-title="FlowSE Output">
+                            <img src="fig/fileid_245_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_PhASE-Flow.png" data-lightbox="audio-demo-fileid_245" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_245_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_245_Clean.png" data-lightbox="audio-demo-fileid_245" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_245_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_245_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 样本组: fileid_274 -->
+        <div class="file-section">
+            <div class="file-header">
+                <h3 class="file-title">Sample ID: fileid_274</h3>
+            </div>
+            
+            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <div class="audio-grid-c4">
+
+                <!-- 1. Noisy -->
+                <div class="audio-card">
+                    <div class="card-title">Noisy Signal</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_Noisy.png" data-lightbox="audio-demo-fileid_274" data-title="Noisy Signal">
+                            <img src="fig/fileid_274_Noisy.png" alt="Noisy Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_Noisy.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 2. TF-GridNet -->
+                <div class="audio-card">
+                    <div class="card-title">TF-GridNet [1]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_TF-GridNet.png" data-lightbox="audio-demo-fileid_274" data-title="TF-GridNet Output">
+                            <img src="fig/fileid_274_TF-GridNet.png" alt="TF-GridNet Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_TF-GridNet.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 3. StoRM -->
+                <div class="audio-card">
+                    <div class="card-title">StoRM [2]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_StoRM.png" data-lightbox="audio-demo-fileid_274" data-title="StoRM Output">
+                            <img src="fig/fileid_274_StoRM.png" alt="StoRM Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_StoRM.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 4. LLaSE-G1 -->
+                <div class="audio-card">
+                    <div class="card-title">LLaSE-G1 [3]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_LLaSE-G1.png" data-lightbox="audio-demo-fileid_274" data-title="LLaSE-G1 Output">
+                            <img src="fig/fileid_274_LLaSE-G1.png" alt="LLaSE-G1 Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_LLaSE-G1.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 5. AnyEnhance -->
+                <div class="audio-card">
+                    <div class="card-title">AnyEnhance [4]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_AnyEnhance.png" data-lightbox="audio-demo-fileid_274" data-title="AnyEnhance Output">
+                            <img src="fig/fileid_274_AnyEnhance.png" alt="AnyEnhance Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_AnyEnhance.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 6. FlowSE -->
+                <div class="audio-card">
+                    <div class="card-title">FlowSE [5]</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_FlowSE.png" data-lightbox="audio-demo-fileid_274" data-title="FlowSE Output">
+                            <img src="fig/fileid_274_FlowSE.png" alt="FlowSE Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_FlowSE.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 7. PhASE-Flow (Proposed) -->
+                <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
+                    <!-- 给 Proposed Method 加了一点高亮特效 -->
+                    <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_PhASE-Flow.png" data-lightbox="audio-demo-fileid_274" data-title="PhASE-Flow Output">
+                            <img src="fig/fileid_274_PhASE-Flow.png" alt="PhASE-Flow Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_PhASE-Flow.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 8. Clean -->
+                <div class="audio-card">
+                    <div class="card-title">Clean (Ground Truth)</div>
+                    <div class="card-image">
+                        <a href="fig/fileid_274_Clean.png" data-lightbox="audio-demo-fileid_274" data-title="Clean Ground Truth">
+                            <img src="fig/fileid_274_Clean.png" alt="Clean Spectrogram">
+                        </a>
+                    </div>
+                    <div class="card-audio">
+                        <audio controls preload="metadata">
+                            <source src="wav/fileid_274_Clean.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="narrow-container" id="references">
+    <div class="ref-title">References</div>
+    <!-- 引用 -->
+        <div class="citation">
+            <p>
+                [1] Z.-Q. Wang, S. Cornell, S. Choi, Y. Lee, B.-Y. Kim, and S. Watanabe, “TF-GridNet: Integrating full-and sub-band modeling for speech separation,” IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 31, pp. 3221-3236, 2023.<br><br>
+                [2] J. -M. Lemercier, J. Richter, S. Welker and T. Gerkmann, "StoRM: A Diffusion-Based Stochastic Regeneration Model for Speech Enhancement and Dereverberation," in IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 31, pp. 2724-2737, 2023, doi: 10.1109/TASLP.2023.3294692.<br><br>
+                [3] B. Kang, X. Zhu, Z. Zhang, Z. Ye, M. Liu, Z. Wang, Y. Zhu, G. Ma, J. Chen, L. Xiao et al., “Llase-g1: Incentivizing generalization capability for llama-based speech enhancement,” arXiv preprint arXiv:2503.00493, 2025.<br><br>
+                [4] J. Zhang et al., "AnyEnhance: A Unified Generative Model With Prompt-Guidance and Self-Critic for Voice Enhancement," in IEEE Transactions on Audio, Speech and Language Processing, vol. 33, pp. 3085-3098, 2025, doi: 10.1109/TASLPRO.2025.3587393.<br><br>
+                [5] Z. Wang, Z. Liu, X. Zhu, Y. Zhu, M. Liu, J. Chen, L. Xiao, C. Weng, and L. Xie, “FlowSE: Efficient and High-Quality Speech Enhancement via Flow Matching,” in Interspeech 2025, 2025, pp. 4858-4862.<br><br>
+            </p>
+        </div>
+
+    </div>
+
+
+</body>
+
+
+</html>
