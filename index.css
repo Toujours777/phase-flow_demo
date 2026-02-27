@@ -6,9 +6,7 @@
 body {
     margin: 0;
     padding: 0;
-    /* 正文采用更现代的学术字体组合，兼顾可读性与优美度 */
     font-family: Georgia, 'Times New Roman', Times, serif;
-    /* 更清透的浅灰蓝背景，替代原来的死板灰色 */
     background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
     color: #334155;
     line-height: 1.6;
@@ -17,7 +15,6 @@ body {
 
 /* ================== Header Section ================== */
 .header {
-    /* 干净纯粹的白蓝渐变背景 */
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
     color: #0f172a;
     padding: 60px 20px 45px;
@@ -28,7 +25,7 @@ body {
     overflow: hidden;
 }
 
-/* 顶部的科技感渐变装饰线 (Blue to Purple) */
+/* Top decorative gradient line (Blue to Purple) */
 .header::before {
     content: '';
     position: absolute;
@@ -68,7 +65,7 @@ body {
     line-height: 1.5;
 }
 
-/* 上标高亮色改为现代的靛蓝色 (Indigo) */
+/* Superscript highlight color (Indigo) */
 .authors sup, .affiliations sup {
     font-size: 0.8em;
     color: #4f46e5;
@@ -92,14 +89,13 @@ body {
 }
 
 .btn {
-    /* 充满科技感的蓝紫渐变按钮 */
     background: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
     color: white;
     padding: 12px 28px;
     text-align: center;
     text-decoration: none;
     display: inline-block;
-    font-family: system-ui, -apple-system, sans-serif; /* 按钮使用现代无衬线字体 */
+    font-family: system-ui, -apple-system, sans-serif;
     font-size: 16px;
     font-weight: 600;
     margin: 6px 10px;
@@ -137,7 +133,6 @@ html {
     color: #0f172a;
     margin-bottom: 25px;
     text-align: center;
-    /* 更换为现代的蓝紫渐变下划线 */
     border-bottom: 3px solid transparent;
     border-image: linear-gradient(90deg, transparent, #4f46e5, #3b82f6, transparent) 1;
     padding-bottom: 12px;
@@ -223,7 +218,6 @@ html {
 .audio-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(59, 130, 246, 0.12);
-    /* Hover 时边框呈现科技蓝 */
     border-color: #93c5fd; 
 }
 
@@ -278,7 +272,6 @@ html {
     text-align: left;
     padding: 20px;
     background: #f8fafc;
-    /* 引用的左侧高亮条改为现代靛蓝 */
     border-left: 5px solid #4f46e5;
     border-radius: 0 12px 12px 0;
     font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
@@ -314,7 +307,7 @@ html {
     .header h1 { font-size: 2.2rem; }
     .narrow-container { margin: 20px; padding: 30px; }
     
-    /* 修复了原版的 bug：这里正确匹配了所有 audio-grid- 开头的 class */[class^="audio-grid-"] {
+    [class^="audio-grid-"] {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
     }
@@ -331,7 +324,6 @@ html {
     
     .file-section { padding: 20px; }
     
-    /* 手机端全部退化为 1 列，保证体验 */
     [class^="audio-grid-"] {
         grid-template-columns: 1fr;
         gap: 20px;
