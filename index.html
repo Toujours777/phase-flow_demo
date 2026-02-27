@@ -8,17 +8,17 @@
 
     <title>PhASE-Flow Demo</title>
 
-    <!-- 引入 Lightbox2 用于点击放大频谱图 -->
+    <!-- Lightbox2 for clickable spectrogram zoom -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
 
-    <!-- 引入刚刚提供给你的现代化科研 CSS -->
+    <!-- Main stylesheet -->
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-    <!-- 顶部 Header -->
+    <!-- Header -->
     <div class="header">
         <h1>PhASE-Flow: Phonetic-Conditioned Acoustic Flow Matching in SSL Representation Domain for Speech Enhancement</h1>
         <div class="authors">
@@ -29,36 +29,26 @@
         </div>
     </div>
 
-    <!-- 论文/代码 链接按钮（提升现代感） -->
+    <!-- Paper/Code links -->
     <div class="btn-container">
         <a href="#demo" class="btn">🔊 Audio Demos</a>
         <a href="#" class="btn" style="opacity: 0.6; cursor: not-allowed;">📄 Paper (Soon)</a>
         <a href="#" class="btn" style="opacity: 0.6; cursor: not-allowed;">💻 Code (Soon)</a>
     </div>
 
-    <!-- 主体内容容器 -->
+    <!-- Main content container -->
     <div class="narrow-container">
 
-        <!-- (可选) Abstract 摘要占位，如果不需要可以整块删除 -->
-        <div class="abstract-section">
-            <h2>Abstract</h2>
-            <div class="abstract-text">
-                <p>
-                    Flow-matching models are effective at improving perceptual quality in speech enhancement (SE), while self-supervised learning (SSL) models excel at capturing complex phonetic and linguistic structures. However, current flow-based SE methods primarily operate in the spectral domain, using SSL features only as semantic conditioning. To fully exploit the structural richness of SSL representations, we propose PhASE-Flow, a flow-matching-based SE framework that operates entirely within the SSL domain. Specifically, leveraging the hierarchical SSL representations, PhASE-Flow models the distribution of clean acoustic representations conditioned on phonetic ones. The enhanced waveform is then reconstructed via a pre-trained neural vocoder. Experimental results demonstrate that PhASE-Flow significantly outperforms state-of-the-art baselines in quality and intelligibility. Notably, it delivers competitive performance with as few as four sampling steps, ensuring high inference efficiency.
-                </p>
-            </div>
-        </div>
-
-        <!-- 音频 Demo 区域 -->
+        <!-- Audio demo section -->
         <div class="section-title" id="demo">Audio Examples</div>
 
-        <!-- 样本组: fileid_43 -->
+        <!-- Sample group: fileid_43 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_43</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -159,7 +149,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_43_PhASE-Flow.png" data-lightbox="audio-demo-fileid_43" data-title="PhASE-Flow Output">
@@ -193,13 +182,13 @@
             </div>
         </div>
 
-        <!-- 样本组: fileid_82 -->
+        <!-- Sample group: fileid_82 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_82</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -300,7 +289,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_82_PhASE-Flow.png" data-lightbox="audio-demo-fileid_82" data-title="PhASE-Flow Output">
@@ -334,13 +322,13 @@
             </div>
         </div>
 
-        <!-- 样本组: fileid_94 -->
+        <!-- Sample group: fileid_94 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_94</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -441,7 +429,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_94_PhASE-Flow.png" data-lightbox="audio-demo-fileid_94" data-title="PhASE-Flow Output">
@@ -475,13 +462,13 @@
             </div>
         </div>
 
-        <!-- 样本组: fileid_223 -->
+        <!-- Sample group: fileid_223 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_223</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -582,7 +569,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_223_PhASE-Flow.png" data-lightbox="audio-demo-fileid_223" data-title="PhASE-Flow Output">
@@ -616,13 +602,13 @@
             </div>
         </div>
 
-        <!-- 样本组: fileid_245 -->
+        <!-- Sample group: fileid_245 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_245</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -723,7 +709,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_245_PhASE-Flow.png" data-lightbox="audio-demo-fileid_245" data-title="PhASE-Flow Output">
@@ -757,13 +742,13 @@
             </div>
         </div>
 
-        <!-- 样本组: fileid_274 -->
+        <!-- Sample group: fileid_274 -->
         <div class="file-section">
             <div class="file-header">
                 <h3 class="file-title">Sample ID: fileid_274</h3>
             </div>
             
-            <!-- 4列网格布局，8个卡片自动形成 2 行 -->
+            <!-- 4-column grid, 8 cards in 2 rows -->
             <div class="audio-grid-c4">
 
                 <!-- 1. Noisy -->
@@ -864,7 +849,6 @@
 
                 <!-- 7. PhASE-Flow (Proposed) -->
                 <div class="audio-card" style="border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);">
-                    <!-- 给 Proposed Method 加了一点高亮特效 -->
                     <div class="card-title" style="color: #4f46e5;">PhASE-Flow (Ours)</div>
                     <div class="card-image">
                         <a href="fig/fileid_274_PhASE-Flow.png" data-lightbox="audio-demo-fileid_274" data-title="PhASE-Flow Output">
@@ -902,7 +886,7 @@
 
     <div class="narrow-container" id="references">
     <div class="ref-title">References</div>
-    <!-- 引用 -->
+    <!-- References -->
         <div class="citation">
             <p>
                 [1] Z.-Q. Wang, S. Cornell, S. Choi, Y. Lee, B.-Y. Kim, and S. Watanabe, “TF-GridNet: Integrating full-and sub-band modeling for speech separation,” IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 31, pp. 3221-3236, 2023.<br><br>
